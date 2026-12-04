@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Information</title>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Course Heading -->
+        <h1 id="course-heading">Course Information</h1>
+
+        <p>Explore our courses and improve your technical skills!</p>
+
+        <!-- Course Description -->
+        <div class="course-details">
+
+            <h2>About Our Courses</h2>
+
+            <p class="description">
+                Our courses help students develop programming,
+                problem-solving and technical skills through
+                practical learning.
+            </p>
+
+            <p>
+                We provide beginner-friendly courses with
+                practical examples and projects.
+            </p>
+
+        </div>
+
+        <!-- Course List -->
+        <h2>Available Courses</h2>
+
+        <ul class="course-list">
+            <li>Java Programming</li>
+            <li>Python Programming</li>
+            <li>Web Development</li>
+            <li>Artificial Intelligence</li>
+            <li>Data Science</li>
+        </ul>
+
+        <!-- Student Details -->
+        <h2>Student Details</h2>
+
+        <p>Name: Remanth Sailu</p>
+        <p>Branch: Artificial Intelligence & Data Science</p>
+        <p>College: Engineering College</p>
+
+        <!-- Registration Form -->
+        <h2>Course Registration</h2>
+
+        <form>
+
+            <div class="form-group">
+
+                <label for="name">Student Name:</label>
+
+                <input type="text" id="name"
+                placeholder="Enter your name" required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email">Email Address:</label>
+
+                <input type="email" id="email"
+                placeholder="Enter your email" required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="phone">Mobile Number:</label>
+
+                <input type="tel" id="phone"
+                placeholder="Enter mobile number">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="course">Choose Course:</label>
+
+                <select id="course">
+
+                    <option>Select a Course</option>
+                    <option>Java Programming</option>
+                    <option>Python Programming</option>
+                    <option>Web Development</option>
+                    <option>Artificial Intelligence</option>
+                    <option>Data Science</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="message">Additional Message:</label>
+
+                <textarea id="message" rows="4"
+                placeholder="Enter your message"></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <button type="submit">Register Now</button>
+
+            </div>
+
+        </form>
+
+        <!-- Useful Links -->
+        <div class="links">
+
+            <h2>Useful Links</h2>
+
+            <p>
+                <a href="https://www.w3schools.com/">
+                    Learn Web Development
+                </a>
+            </p>
+
+            <p>
+                <a href="https://developer.mozilla.org/">
+                    MDN Documentation
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+ <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #e8f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        p {
+            color: #444;
+            font-size: 15px;
+        }
+
+        .container {
+            width: 650px;
+            max-width: 100%;
+            background-color: white;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px #b0cbd5;
+        }
+
+        #course-heading {
+            color: #0e7490;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        h1, p {
+            line-height: 1.6;
+        }
+
+        .container p {
+            color: #475569;
+        }
+
+        .course-details > p {
+            background-color: #ecfeff;
+            padding: 10px;
+            border-left: 4px solid #0891b2;
+        }
+
+        h2 + p {
+            color: #0891b2;
+            font-weight: bold;
+        }
+
+      
+        h2 ~ p {
+            line-height: 1.8;
+        }
+
+       
+        input[type="text"] {
+            background-color: #ecfeff;
+            border: 2px solid #0891b2;
+        }
+
+        
+        button:hover {
+            background-color: #155e75;
+            cursor: pointer;
+        }
+
+        a:hover {
+            color: red;
+            text-decoration: underline;
+        }
+
+       
+        input:focus, textarea:focus, select:focus {
+            outline: 2px solid #0891b2;
+            border-color: #0891b2;
+        }
+
+        
+        .course-list li:first-child {
+            color: red;
+            font-weight: bold;
+        }
+
+        
+        .course-list li:last-child {
+            color: green;
+            font-weight: bold;
+        }
+
+       
+        .course-list li:nth-child(3) {
+            background-color: #f0e5ff;
+            color: purple;
+        }
+
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #164e63;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        
+        .description::first-letter {
+            color: red;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .description::first-line {
+            color: #075985;
+            font-weight: bold;
+        }
+
+       
+        .links h2::before {
+            content: "★ ";
+            color: orange;
+        }
+
+     
+        .links h2::after {
+            content: " ★";
+            color: orange;
+        }
+
+       
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #002fff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+       
+        a {
+            color: #075985;
+            text-decoration: none;
+        }
+
+    </style>
+</html>
