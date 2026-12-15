@@ -1,0 +1,19 @@
+section {
+    text-align: center;
+    padding: 80px 20px;
+    min-height: 300px;
+}
+
+.home h1 {
+    color: #263b5e;
+}
+
+.home h2 {
+    color: #e45b35;
+}
+
+.home p {
+    font-size: 17px;
+    color: #555;
+    line-height: 1.6;
+}
