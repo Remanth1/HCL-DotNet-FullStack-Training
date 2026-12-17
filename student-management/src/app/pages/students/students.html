@@ -1,0 +1,69 @@
+<section>
+
+  <div class="heading">
+
+    <div>
+      <h1>Students</h1>
+      <p>Browse student profiles by department.</p>
+    </div>
+
+    <div class="filters">
+
+      <a
+        routerLink="/students"
+        [class.selected]="!selectedDepartment"
+      >
+        All
+      </a>
+
+      <a
+        routerLink="/students"
+        [queryParams]="{ department: 'CSE' }"
+        [class.selected]="selectedDepartment === 'CSE'"
+      >
+        CSE
+      </a>
+
+      <a
+        routerLink="/students"
+        [queryParams]="{ department: 'ECE' }"
+        [class.selected]="selectedDepartment === 'ECE'"
+      >
+        ECE
+      </a>
+
+      <a
+        routerLink="/students"
+        [queryParams]="{ department: 'IT' }"
+        [class.selected]="selectedDepartment === 'IT'"
+      >
+        IT
+      </a>
+
+    </div>
+
+  </div>
+
+  @if (selectedDepartment) {
+    <p class="filter-label">
+      Showing {{ selectedDepartment }} students
+    </p>
+  }
+
+  <div class="student-grid">
+
+    @for (student of filteredStudents; track student.id) {
+
+      <app-student-card
+        [student]="student">
+      </app-student-card>
+
+    } @empty {
+
+      <p>No students found for this department.</p>
+
+    }
+
+  </div>
+
+</section>

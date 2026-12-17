@@ -1,0 +1,11 @@
+:host {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-container {
+  width: min(1100px, 92%);
+  margin: 32px auto;
+  flex: 1;
+}
