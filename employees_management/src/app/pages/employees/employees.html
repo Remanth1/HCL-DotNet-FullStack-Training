@@ -1,0 +1,37 @@
+<h2 class="mb-3">Welcome, {{ empService.profile.name }}!</h2>
+
+<div class="card mb-4">
+    <div class="card-header">Profile Information</div>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item"><strong>ID:</strong> {{ empService.profile.id }}</li>
+        <li class="list-group-item"><strong>Name:</strong> {{ empService.profile.name }}</li>
+        <li class="list-group-item"><strong>Email:</strong> {{ auth.currentUser()?.email }}</li>
+        <li class="list-group-item"><strong>Department:</strong> {{ empService.profile.department }}</li>
+        <li class="list-group-item"><strong>Designation:</strong> {{ empService.profile.designation }}</li>
+    </ul>
+</div>
+
+<div class="card">
+    <div class="card-header">Assigned Tasks</div>
+    <table class="table mb-0">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Task</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let task of empService.tasks; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ task.title }}</td>
+                <td [ngSwitch]="task.status">
+                    <span *ngSwitchCase="'Pending'" class="badge bg-warning text-dark">Pending</span>
+                    <span *ngSwitchCase="'In Progress'" class="badge bg-info text-dark">In Progress</span>
+                    <span *ngSwitchCase="'Completed'" class="badge bg-success">Completed</span>
+                    <span *ngSwitchDefault class="badge bg-secondary">Unknown</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

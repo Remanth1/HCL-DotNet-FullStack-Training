@@ -1,0 +1,10 @@
+<h2 class="mb-3">Welcome, {{ auth.currentUser()?.name }}!</h2>
+
+<div class="card text-bg-primary mb-4" style="max-width: 18rem;">
+    <div class="card-body">
+        <h6 class="card-title">Total Employees</h6>
+        <h2 class="mb-0">{{ empService.employees().length }}</h2>
+    </div>
+</div>
+
+<app-employees-list></app-employees-list>
