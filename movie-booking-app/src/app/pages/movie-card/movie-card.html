@@ -1,0 +1,108 @@
+<div class="card h-100 shadow-sm">
+
+    <img [src]="movie.poster" class="card-img-top movie-poster" [alt]="movie.name">
+
+    <div class="card-body">
+
+        <h5 class="card-title">
+            {{ movie.name | uppercase }}
+        </h5>
+
+        <span class="badge" [ngClass]="getStatusClass()">
+            {{ movie.status }}
+        </span>
+
+        <p class="mt-2 mb-1">
+            <strong>Language:</strong>
+            {{ movie.language | lowercase }}
+        </p>
+
+        <p class="mb-1">
+            <strong>Genre:</strong>
+            {{ movie.genre | titlecase }}
+        </p>
+
+        <p class="description">
+            {{ movie.description | slice:0:100 }}...
+        </p>
+
+        <p class="mb-1">
+            <strong>Release:</strong>
+            {{ movie.releaseDate | date:'dd-MM-yyyy' }}
+        </p>
+
+        <p class="mb-1">
+            <strong>Duration:</strong>
+            {{ movie.duration | movieDuration }}
+        </p>
+
+        <p class="mb-1">
+            <strong>Rating:</strong>
+
+            <span [ngStyle]="{'color': getRatingColor()}">
+                ⭐ {{ movie.rating | number:'1.1-1' }}
+            </span>
+        </p>
+
+        <p class="mb-1">
+            <strong>Ticket Price:</strong>
+
+            <span [ngStyle]="{'color': getPriceColor()}">
+                {{ movie.ticketPrice | currency:'INR':'symbol':'1.0-0' }}
+            </span>
+        </p>
+
+        <p class="mb-1">
+            <strong>Discount:</strong>
+            {{ movie.discount / 100 | percent }}
+        </p>
+
+        <p class="mb-1">
+            <strong>Final Price:</strong>
+
+            {{ movie.ticketPrice | discount:movie.discount
+            | currency:'INR':'symbol':'1.0-0' }}
+        </p>
+
+        <p class="mb-2">
+            <strong>Available Seats:</strong>
+            {{ movie.availableSeats }}
+        </p>
+
+        <div class="progress mb-3">
+            <div class="progress-bar bg-success" [style.width.%]="movie.availableSeats > 0 ?
+             (movie.availableSeats / 100) * 100 : 0">
+            </div>
+        </div>
+
+        <div [ngSwitch]="movie.status">
+
+            <p *ngSwitchCase="'Now Showing'" class="text-success">
+                Book Your Tickets
+            </p>
+
+            <p *ngSwitchCase="'Coming Soon'" class="text-warning">
+                Releasing Soon
+            </p>
+
+            <p *ngSwitchCase="'Housefull'" class="text-danger">
+                Tickets Unavailable
+            </p>
+
+        </div>
+
+        <button class="btn btn-primary w-100" *ngIf="movie.availableSeats > 0 &&
+                   movie.status === 'Now Showing'" (click)="bookNow()">
+            Book Now
+        </button>
+
+        <div *ngIf="movie.availableSeats === 0" class="alert alert-danger p-2 text-center">
+            Sold Out
+        </div>
+
+        <div *ngIf="movie.status === 'Coming Soon'" class="alert alert-warning p-2 text-center">
+            Advance Booking Not Started
+        </div>
+
+    </div>
+</div>

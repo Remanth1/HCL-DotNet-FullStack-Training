@@ -1,0 +1,19 @@
+.movie-poster {
+    height: 280px;
+    object-fit: cover;
+}
+
+.description {
+    min-height: 60px;
+    font-size: 14px;
+}
+
+.card {
+    transition: 0.3s;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}

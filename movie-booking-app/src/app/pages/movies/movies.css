@@ -1,0 +1,8 @@
+.container {
+    min-height: 70vh;
+}
+
+h2 {
+    color: #212529;
+    font-weight: bold;
+}
